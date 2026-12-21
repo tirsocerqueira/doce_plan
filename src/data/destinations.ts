@@ -52,10 +52,10 @@ export const destinations: Destination[] = [
     pointsOfInterest: ['Cabo Home', 'Punta Robaleira', 'Monte do Facho'], hikingRoutes: [{ name: 'Cabo Home — Monte do Facho', distance: 'Pendiente de verificar', duration: 'Pendiente de verificar', elevation: 'Pendiente de verificar', difficulty: 'Moderada', start: 'Cabo Home', verified: false }], restaurants: ['Datos pendientes de verificar'], tips: ['Ir a primera hora para aparcar con facilidad.']
   },
   {
-    id: 'a-coruna', month: 7, name: 'A Coruña', country: 'Galicia', region: 'A Coruña',
+    id: 'a-coruna', month: 7, name: 'Coruña', country: 'Galicia', region: 'A Coruña',
     description: 'Un clásico urbano junto al océano: torres, playas, acantilados y gastronomía.', image: image('photo-1513735492246-483525079686'), coordinates: [43.3623,-8.4115], distanceFromVigo: '240 km', estimatedDrivingTime: '2 h 45 min', bestTime: 'Junio a septiembre', duration: '2 días', type: 'Ciudad y costa', difficulty: 'Fácil',
-    itinerary: [{ name: 'Torre de Hércules', description: 'Recorre el faro romano y el entorno escultórico.', location: 'A Coruña', time: '2 h' }, { name: 'Riazor y Orzán', description: 'Playas, paseo marítimo y la ciudad.', location: 'A Coruña', time: '3 h' }, { name: 'Mera y Dexo', description: 'Acantilados y vistas al océano como complemento.', location: 'Oleiros', time: '2 h' }],
-    pointsOfInterest: ['Torre de Hércules', 'Ciudad Vieja', 'Monte de San Pedro'], hikingRoutes: [], restaurants: ['Datos pendientes de verificar'], tips: ['Reserva alojamiento si visitas la ciudad en agosto.']
+    itinerary: [{ name: 'Torre de Hércules', description: 'Recorre el faro romano y el entorno escultórico.', location: 'Coruña', time: '2 h' }, { name: 'Riazor y Orzán', description: 'Playas, paseo marítimo y la ciudad.', location: 'Coruña', time: '3 h' }, { name: 'Mera y Dexo', description: 'Acantilados y vistas al océano como complemento.', location: 'Oleiros', time: '2 h' }, { name: 'Concierto de Arde Bogotá', description: 'Concierto durante la escapada. Fecha, hora y recinto pendientes de confirmar.', location: 'Coruña', time: 'Por confirmar' }],
+    pointsOfInterest: ['Torre de Hércules', 'Ciudad Vieja', 'Monte de San Pedro', 'Concierto de Arde Bogotá'], hikingRoutes: [], restaurants: ['Datos pendientes de verificar'], tips: ['Reserva alojamiento para la escapada de julio.', 'Confirmar fecha, hora y recinto del concierto de Arde Bogotá.']
   },
   {
     id: 'viana-castelo', month: 8, name: 'Viana do Castelo', country: 'Portugal', region: 'Alto Minho',
