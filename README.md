@@ -2,6 +2,10 @@
 
 Aplicación web estática para planificar y documentar 12 escapadas por Galicia y el norte de Portugal.
 
+## Distancias y tiempos
+
+Las distancias y los tiempos son aproximaciones para el trayecto de ida en coche desde el centro de Vigo (42.2388, -8.7226) hasta el punto de cada destino, calculadas con [OSRM](https://project-osrm.org/). No incluyen desplazamientos entre las paradas del itinerario. La ruta, el tráfico, los peajes y el punto exacto de salida o llegada pueden cambiar las cifras. En Costa da Vela se utiliza el acceso por carretera más próximo al punto del mapa.
+
 ## Desarrollo local
 
 ```bash

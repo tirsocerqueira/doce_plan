@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, MapPin, Clock, CalendarDays, Heart, Check, Star } from 'lucide-react'
+import { ArrowLeft, MapPin, Clock, CalendarDays, Heart, Check } from 'lucide-react'
 import { destinations } from '../data/destinations'
 import type { TripMemory, TripStatus } from '../types/destination'
 
@@ -15,7 +15,7 @@ export default function DestinationDetail({ memories, update }: { memories: Reco
 
   return (
     <div className="detail-page">
-      <section className="detail-hero">
+      <section className={`detail-hero${destination.id === 'a-coruna' ? ' detail-hero--a-coruna' : ''}${destination.id === 'cambados-illa-arousa' ? ' detail-hero--cambados' : ''}`}>
         <img src={destination.image} alt={destination.name} />
         <div className="detail-overlay" />
         <Link to="/calendar" className="back-button"><ArrowLeft size={18}/> Volver</Link>
@@ -32,6 +32,7 @@ export default function DestinationDetail({ memories, update }: { memories: Reco
             <div><Clock/><span>En coche</span><strong>{destination.estimatedDrivingTime}</strong></div>
             <div><CalendarDays/><span>Duración</span><strong>{destination.duration}</strong></div>
           </section>
+          <p className="travel-estimate-note">Trayecto aproximado de ida desde el centro de Vigo hasta el acceso por carretera más próximo al punto del mapa. No incluye desplazamientos entre paradas.</p>
 
           <section className="content-section">
             <p className="eyebrow">Plan recomendado</p><h2>Itinerario</h2>
@@ -47,7 +48,7 @@ export default function DestinationDetail({ memories, update }: { memories: Reco
 
           {destination.hikingRoutes.length > 0 && (
             <section className="content-section"><p className="eyebrow">Senderismo</p><h2>Rutas</h2>
-              {destination.hikingRoutes.map(route => <article className="route-card" key={route.name}><h3>{route.name}</h3><div className="route-stats"><span><small>Distancia</small>{route.distance}</span><span><small>Duración</small>{route.duration}</span><span><small>Desnivel</small>{route.elevation}</span><span><small>Dificultad</small>{route.difficulty}</span></div>{!route.verified && <p className="warning">Datos técnicos pendientes de verificar.</p>}</article>)}
+              {destination.hikingRoutes.map(route => <article className="route-card" key={route.name}><h3>{route.name}</h3><div className="route-stats"><span><small>Distancia</small>{route.distance}</span><span><small>Duración</small>{route.duration}</span><span><small>Desnivel</small>{route.elevation}</span></div>{!route.verified && <p className="warning">Datos técnicos pendientes de verificar.</p>}</article>)}
             </section>
           )}
 
@@ -63,13 +64,12 @@ export default function DestinationDetail({ memories, update }: { memories: Reco
           <section className="content-section memory-editor"><p className="eyebrow">Nuestro recuerdo</p><h2>Anota esta escapada</h2>
             <label>Fecha de visita<input type="date" value={memory?.visitDate || ''} onChange={e => update(destination.id,{visitDate:e.target.value})}/></label>
             <label>Notas<textarea value={memory?.notes || ''} onChange={e => update(destination.id,{notes:e.target.value})} placeholder="Qué vimos, dónde comimos, qué nos sorprendió..."/></label>
-            <div className="rating"><span>Valoración</span>{[1,2,3,4,5].map(n => <button key={n} onClick={() => update(destination.id,{rating:n})} aria-label={`${n} estrellas`}><Star size={20} fill={(memory?.rating || 0) >= n ? 'currentColor' : 'none'}/></button>)}</div>
           </section>
         </main>
         <aside className="detail-aside">
           <p className="eyebrow">Estado de la escapada</p>
           <div className="status-options">{(['pendiente','planificada','completada'] as TripStatus[]).map(s => <button key={s} className={status === s ? 'active' : ''} onClick={() => setStatus(s)}>{s}</button>)}</div>
-          <div className="aside-facts"><span><small>Mejor época</small><strong>{destination.bestTime}</strong></span><span><small>Tipo</small><strong>{destination.type}</strong></span><span><small>Dificultad</small><strong>{destination.difficulty}</strong></span></div>
+          <div className="aside-facts"><span><small>Tipo</small><strong>{destination.type}</strong></span></div>
           <a className="maps-link" href={`https://www.google.com/maps/search/?api=1&query=${destination.coordinates[0]},${destination.coordinates[1]}`} target="_blank" rel="noreferrer">Abrir en Google Maps</a>
         </aside>
       </div>

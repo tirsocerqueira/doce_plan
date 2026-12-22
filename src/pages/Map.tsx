@@ -4,6 +4,8 @@ import 'leaflet/dist/leaflet.css'
 import { destinations } from '../data/destinations'
 import type { TripMemory } from '../types/destination'
 
+const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+
 export default function MapPage({ memories }: { memories: Record<string, TripMemory> }) {
   const ref = useRef<HTMLDivElement>(null)
   const [country, setCountry] = useState('Todos')
@@ -20,7 +22,9 @@ export default function MapPage({ memories }: { memories: Record<string, TripMem
     visibleDestinations.forEach(d => {
       const color = d.country === 'Galicia' ? '#777B62' : '#B88E69'
       const marker = L.divIcon({ className: 'custom-marker', html: `<span style="background:${color}">${d.month}</span>` })
-      L.marker(d.coordinates, { icon: marker }).addTo(map).bindPopup(`<div class="map-popup"><img src="${d.image}" alt=""><strong>${d.name}</strong><small>${d.country} · ${d.month}</small><a href="#/destination/${d.id}">Ver escapada</a></div>`)
+      const month = monthNames[d.month - 1]
+      const coordinates = d.coordinates.map(value => value.toFixed(4)).join(', ')
+      L.marker(d.coordinates, { icon: marker }).addTo(map).bindPopup(`<div class="map-popup"><img src="${d.image}" alt=""><strong>${d.name}</strong><small>${month} · ${coordinates}</small><a href="#/destination/${d.id}">Ver escapada</a></div>`)
     })
     const bounds = visibleDestinations.length > 0
       ? L.latLngBounds(visibleDestinations.map(d => d.coordinates))

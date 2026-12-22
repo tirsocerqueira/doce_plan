@@ -22,9 +22,6 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
-        <NavLink to="/settings" className={({ isActive }) => `nav-item settings ${isActive ? 'active' : ''}`}>
-          <span>Ajustes</span>
-        </NavLink>
       </header>
       <main className="main-content"><Outlet /></main>
       <nav className="bottom-nav" aria-label="Navegación principal">

@@ -6,7 +6,6 @@ import MapPage from './pages/Map'
 import DestinationDetail from './pages/DestinationDetail'
 import Passport from './pages/Passport'
 import Memories from './pages/Memories'
-import Settings from './pages/Settings'
 import Rules from './pages/Rules'
 import { useMemories } from './hooks/useMemories'
 
@@ -23,7 +22,6 @@ export default function App() {
           <Route path="/passport" element={<Passport memories={memories} />} />
           <Route path="/memories" element={<Memories memories={memories} update={update} />} />
           <Route path="/rules" element={<Rules />} />
-          <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

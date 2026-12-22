@@ -7,7 +7,7 @@ const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Ag
 export default function DestinationCard({ destination, memory }: { destination: Destination; memory?: TripMemory }) {
   const status = memory?.status || 'pendiente'
   return (
-    <Link to={`/destination/${destination.id}`} className="destination-card">
+    <Link to={`/destination/${destination.id}`} className={`destination-card${destination.id === 'cambados-illa-arousa' ? ' destination-card--cambados' : ''}`}>
       <div className="card-image">
         <img src={destination.image} alt="" loading="lazy" />
         <span className={`status-badge ${status}`}>{status}</span>

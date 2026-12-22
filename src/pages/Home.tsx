@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { destinations } from '../data/destinations'
+import { costaDaVelaImage, destinations } from '../data/destinations'
 import DestinationCard from '../components/DestinationCard'
 import type { TripMemory } from '../types/destination'
 
@@ -13,10 +13,10 @@ export default function Home({ memories }: { memories: Record<string, TripMemory
   return (
     <div className="page home-page">
       <section className="hero">
-        <img src={destinations[9].image} alt="Paisaje de Galicia" />
+        <img src={costaDaVelaImage} alt="Costa da Vela" />
         <div className="hero-content">
-          <p className="hero-kicker">Proyecto 2026 · 43° 21′ N</p>
-          <h1>Un año al otro<br/>lado de casa</h1>
+          <p className="hero-kicker">42° 15′ N · 8° 48′ O</p>
+          <h1>Por el camino</h1>
           <p className="hero-subtitle">12 escapadas entre Galicia y el norte de Portugal.</p>
         </div>
         <Link to="/map" className="hero-index">Mapa de los viajes <ArrowRight size={15}/></Link>
@@ -24,7 +24,7 @@ export default function Home({ memories }: { memories: Record<string, TripMemory
 
       <section className="editorial-intro">
         <p className="folio">Nº 01 / Una ruta propia</p>
-        <p>Una serie de fines de semana pensados para mirar despacio: pueblos de piedra, bosques atlánticos, acantilados y mesas compartidas. <em>{completed} de 12 capítulos ya han sido escritos.</em></p>
+        <p>Doce escapadas para descubrir lugares nuevos, compartir momentos y guardar recuerdos que nos acompañen mucho después de volver a casa. <em>{completed} de 12 escapadas ya forman parte de nuestra historia.</em></p>
       </section>
 
       <section className="section next-section">
