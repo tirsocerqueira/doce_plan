@@ -30,7 +30,7 @@ export default function Rules() {
     <div className="page rules-page">
       <header className="page-header">
         <p className="eyebrow">El acuerdo</p>
-        <h1>Normas</h1>
+        <h1>Instrucciones</h1>
         <p>Seguir estas instrucciones en cada escapada.</p>
       </header>
       <ol className="rules-list">

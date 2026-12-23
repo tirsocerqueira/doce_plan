@@ -4,7 +4,7 @@ const nav = [
   { to: '/memories', label: 'Ruta' },
   { to: '/calendar', label: 'Escapadas' },
   { to: '/map', label: 'Mapa' },
-  { to: '/rules', label: 'Normas' },
+  { to: '/rules', label: 'Instrucciones' },
   { to: '/postales', label: 'Postales' },
 ]
 
