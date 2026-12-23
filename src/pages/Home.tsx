@@ -17,18 +17,18 @@ export default function Home({ memories }: { memories: Record<string, TripMemory
         <div className="hero-content">
           <p className="hero-kicker">42° 15′ N · 8° 48′ O</p>
           <h1>Por el camino</h1>
-          <p className="hero-subtitle">12 escapadas entre Galicia y el norte de Portugal.</p>
+          <p className="hero-subtitle">Recorremos Galicia y el norte de Portugal en 12 escapadas.</p>
         </div>
         <Link to="/map" className="hero-index">Mapa de los viajes <ArrowRight size={15}/></Link>
       </section>
 
       <section className="editorial-intro">
-        <p className="folio">Nº 01 / Una ruta propia</p>
-        <p>Doce escapadas para descubrir lugares nuevos, compartir momentos y guardar recuerdos que nos acompañen mucho después de volver a casa. <em>{completed} de 12 escapadas ya forman parte de nuestra historia.</em></p>
+        <p className="folio">Nº 01 / Nuestra ruta</p>
+        <p>Descubrimos un destino distinto cada mes, de enero a diciembre. <em>{completed === 0 ? 'Aún no completamos ninguna escapada.' : `Ya completamos ${completed} de 12 escapadas.`}</em></p>
       </section>
 
       <section className="section next-section">
-        <div className="section-heading"><p className="eyebrow">Siguiente parada</p><span className="rule-caption">Cuaderno de ruta</span></div>
+        <div className="section-heading"><p className="eyebrow">Nuestra siguiente parada</p><span className="rule-caption">Cuaderno de ruta</span></div>
         <Link className="next-card" to={`/destination/${next.id}`}>
           <img src={next.image} alt={next.name}/>
           <div className="next-card-content">
@@ -51,10 +51,10 @@ export default function Home({ memories }: { memories: Record<string, TripMemory
         </div>
       </section>
       <section className="section diary-preview">
-        <div className="section-heading"><p className="eyebrow">Resumen del diario</p><span className="rule-caption">{completed === 0 ? 'Aún por escribir' : `${completed} capítulos escritos`}</span></div>
+        <div className="section-heading"><p className="eyebrow">Resumen de la ruta</p><span className="rule-caption">{completed === 0 ? 'Aún no guardamos recuerdos' : `Ya completamos ${completed} escapadas`}</span></div>
         <Link to="/memories" className="diary-link">
-          <span>Notas, fotografías y pequeñas historias de viaje.</span>
-          <span>Consultar el diario <ArrowRight size={15}/></span>
+          <span>Guardamos notas, fotografías y pequeñas historias de cada escapada.</span>
+          <span>Consultar la ruta <ArrowRight size={15}/></span>
         </Link>
       </section>
     </div>

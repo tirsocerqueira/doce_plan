@@ -31,13 +31,10 @@ export interface Destination {
   estimatedDrivingTime: string
   bestTime: string
   duration: string
-  type: string
   difficulty: string
   itinerary: PointOfInterest[]
   pointsOfInterest: string[]
   hikingRoutes: HikingRoute[]
-  restaurants: string[]
-  tips: string[]
 }
 
 export interface TripMemory {

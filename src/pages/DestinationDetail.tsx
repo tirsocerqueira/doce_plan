@@ -1,13 +1,22 @@
-import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, MapPin, Clock, CalendarDays, Heart, Check } from 'lucide-react'
-import { destinations } from '../data/destinations'
+import { useEffect } from 'react'
+import { useLocation, useParams, Link, Navigate } from 'react-router-dom'
+import { ArrowLeft, MapPin, Clock, CalendarDays, Heart, Star } from 'lucide-react'
+import MemoryDetails from '../components/MemoryDetails'
+import MemoryPhotos from '../components/MemoryPhotos'
+import { destinations, resolveDestinationId, spotifyPlaylists } from '../data/destinations'
 import type { TripMemory, TripStatus } from '../types/destination'
 
 const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']
 
 export default function DestinationDetail({ memories, update }: { memories: Record<string, TripMemory>; update: (id: string, patch: Partial<TripMemory>) => void }) {
   const { id } = useParams()
-  const destination = destinations.find(d => d.id === id)
+  const { hash } = useLocation()
+  const resolvedId = resolveDestinationId(id || '')
+  const destination = destinations.find(d => d.id === resolvedId)
+  useEffect(() => {
+    if (hash === '#recuerdo') document.getElementById('recuerdo')?.scrollIntoView()
+  }, [id, hash])
+  if (id && id !== resolvedId) return <Navigate to={`/destination/${resolvedId}${hash || ''}`} replace />
   if (!destination) return <div className="page"><h1>Destino no encontrado</h1><Link to="/calendar">Volver al calendario</Link></div>
   const memory = memories[destination.id]
   const status = memory?.status || 'pendiente'
@@ -32,8 +41,6 @@ export default function DestinationDetail({ memories, update }: { memories: Reco
             <div><Clock/><span>En coche</span><strong>{destination.estimatedDrivingTime}</strong></div>
             <div><CalendarDays/><span>Duración</span><strong>{destination.duration}</strong></div>
           </section>
-          <p className="travel-estimate-note">Trayecto aproximado de ida desde el centro de Vigo hasta el acceso por carretera más próximo al punto del mapa. No incluye desplazamientos entre paradas.</p>
-
           <section className="content-section">
             <p className="eyebrow">Plan recomendado</p><h2>Itinerario</h2>
             <div className="timeline">
@@ -47,30 +54,39 @@ export default function DestinationDetail({ memories, update }: { memories: Reco
           </section>
 
           {destination.hikingRoutes.length > 0 && (
-            <section className="content-section"><p className="eyebrow">Senderismo</p><h2>Rutas</h2>
+            <section className="content-section"><p className="eyebrow">Senderismo</p><h2>Ruta</h2>
               {destination.hikingRoutes.map(route => <article className="route-card" key={route.name}><h3>{route.name}</h3><div className="route-stats"><span><small>Distancia</small>{route.distance}</span><span><small>Duración</small>{route.duration}</span><span><small>Desnivel</small>{route.elevation}</span></div>{!route.verified && <p className="warning">Datos técnicos pendientes de verificar.</p>}</article>)}
             </section>
           )}
 
-          <section className="content-section"><p className="eyebrow">Sabores y lugares</p><h2>Gastronomía y especialidades</h2>
-            <div className="chips">{destination.restaurants.map(r => <span key={r}>{r}</span>)}</div>
-            <h3>Consejos útiles</h3><ul className="tip-list">{destination.tips.map(t => <li key={t}><Check size={16}/>{t}</li>)}</ul>
+          <section className="content-section"><p className="eyebrow">Sabores y lugares</p><h2>Gastronomía</h2>
+            <div className="chips"><span>Próximamente</span></div>
           </section>
 
           <section className="content-section"><p className="eyebrow">Fotografiar</p><h2>Lugares especiales</h2>
             <div className="interest-grid">{destination.pointsOfInterest.map(place => <article key={place}><Heart size={16}/><span>{place}</span></article>)}</div>
           </section>
 
-          <section className="content-section memory-editor"><p className="eyebrow">Nuestro recuerdo</p><h2>Anota esta escapada</h2>
-            <label>Fecha de visita<input type="date" value={memory?.visitDate || ''} onChange={e => update(destination.id,{visitDate:e.target.value})}/></label>
-            <label>Notas<textarea value={memory?.notes || ''} onChange={e => update(destination.id,{notes:e.target.value})} placeholder="Qué vimos, dónde comimos, qué nos sorprendió..."/></label>
+          <section id="recuerdo" className="content-section memory-editor"><p className="eyebrow">Nuestro recuerdo</p><h2>Recuerdos de la escapada</h2>
+            <MemoryDetails visitDate={memory?.visitDate} notes={memory?.notes ?? ''}/>
+            {memory?.status === 'completada' && <div className="memory-rating" aria-label={`Valoración: ${memory.rating || 0} de 5 estrellas`}>{[1,2,3,4,5].map(n => <Star key={n} size={16} fill={(memory.rating || 0) >= n ? 'currentColor' : 'none'}/>)}</div>}
+            {memory?.status === 'completada' && <MemoryPhotos destination={destination} memory={memory} update={update}/>}
+            <Link to="/memories" className="memory-detail-link">Volver a la ruta</Link>
           </section>
         </main>
         <aside className="detail-aside">
           <p className="eyebrow">Estado de la escapada</p>
           <div className="status-options">{(['pendiente','planificada','completada'] as TripStatus[]).map(s => <button key={s} className={status === s ? 'active' : ''} onClick={() => setStatus(s)}>{s}</button>)}</div>
-          <div className="aside-facts"><span><small>Tipo</small><strong>{destination.type}</strong></span></div>
-          <a className="maps-link" href={`https://www.google.com/maps/search/?api=1&query=${destination.coordinates[0]},${destination.coordinates[1]}`} target="_blank" rel="noreferrer">Abrir en Google Maps</a>
+          <div className="detail-links">
+            <a className="maps-link" href={`https://www.google.com/maps/search/?api=1&query=${destination.coordinates[0]},${destination.coordinates[1]}`} target="_blank" rel="noreferrer"><MapPin size={14}/> Google Maps</a>
+            <a className="spotify-link" href={spotifyPlaylists[destination.month - 1]} target="_blank" rel="noreferrer">
+              <svg className="spotify-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#F2EFE8"/>
+                <path d="M6.1 8.9c3.9-1.2 8.8-.7 12 1.2M6.8 12c3.2-1 7.3-.6 10.3 1.1m-9.6 2c2.6-.7 5.7-.4 8.2.9" fill="none" stroke="#1DB954" strokeLinecap="round" strokeWidth="1.5"/>
+              </svg>
+              Playlist
+            </a>
+          </div>
         </aside>
       </div>
     </div>

@@ -15,7 +15,7 @@ export default function Calendar({ memories }: { memories: Record<string, TripMe
   })
   return (
     <div className="page">
-      <header className="page-header"><p className="eyebrow">Plan del año</p><h1>Las 12 escapadas</h1><p>Una aventura cada mes, desde Vigo hasta Galicia y el norte de Portugal.</p></header>
+      <header className="page-header"><p className="eyebrow">Plan del año</p><h1>Las 12 escapadas</h1><p>Cada mes un escape a la rutina.</p></header>
       <div className="filters">{filters.map(f => <button key={f} className={filter === f ? 'active' : ''} onClick={() => setFilter(f)}>{f}</button>)}</div>
       <div className="destination-grid">{filtered.map(d => <DestinationCard key={d.id} destination={d} memory={memories[d.id]}/>)}</div>
     </div>

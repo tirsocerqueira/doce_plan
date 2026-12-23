@@ -1,11 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom'
 const nav = [
   { to: '/', label: 'Inicio' },
+  { to: '/memories', label: 'Ruta' },
   { to: '/calendar', label: 'Escapadas' },
   { to: '/map', label: 'Mapa' },
-  { to: '/passport', label: 'Pasaporte' },
-  { to: '/memories', label: 'Diario' },
   { to: '/rules', label: 'Normas' },
+  { to: '/postales', label: 'Postales' },
 ]
 
 export default function Layout() {
