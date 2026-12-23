@@ -55,12 +55,34 @@ export default function DestinationDetail({ memories, update }: { memories: Reco
 
           {destination.hikingRoutes.length > 0 && (
             <section className="content-section"><p className="eyebrow">Senderismo</p><h2>Ruta</h2>
-              {destination.hikingRoutes.map(route => <article className="route-card" key={route.name}><h3>{route.name}</h3><div className="route-stats"><span><small>Distancia</small>{route.distance}</span><span><small>Duración</small>{route.duration}</span><span><small>Desnivel</small>{route.elevation}</span></div>{!route.verified && <p className="warning">Datos técnicos pendientes de verificar.</p>}</article>)}
+              {destination.hikingRoutes.map(route => (
+                <article className="route-card" key={route.name}>
+                  <div className="route-card-header">
+                    {route.schematic && <svg className="route-schematic" viewBox="0 0 64 64" role="img" aria-label={`Esquema de ${route.name}`}>
+                      <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeOpacity=".35"/>
+                      <path d={route.schematic} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                      <circle cx="40.9" cy="5" r="3" fill="#B88E69" stroke="#F2EFE8" strokeWidth="1.5"/>
+                      <rect x="39.1" y="3.3" width="5.5" height="5.5" fill="#252820" stroke="#F2EFE8" strokeWidth="1.3"/>
+                    </svg>}
+                    <h3>{route.name}</h3>
+                  </div>
+                  <div className="route-stats"><span><small>Distancia</small>{route.distance}</span><span><small>Duración</small>{route.duration}</span><span><small>Desnivel</small>{route.elevation}</span><span><small>Dificultad</small>{route.difficulty}</span></div>
+                  {!route.verified && <p className="warning">Datos técnicos pendientes de verificar.</p>}
+                  {route.sourceUrl && <div className="route-links"><a href={route.sourceUrl} target="_blank" rel="noreferrer">Ver en Wikiloc →</a></div>}
+                </article>
+              ))}
             </section>
           )}
 
           <section className="content-section"><p className="eyebrow">Sabores y lugares</p><h2>Gastronomía</h2>
-            <div className="chips"><span>Próximamente</span></div>
+            {destination.gastronomyOptions?.length ? (
+              <div className="gastronomy-list">{destination.gastronomyOptions.map(option => (
+                <article className="gastronomy-option" key={option.name}>
+                  <h3>{option.name}</h3>
+                  <a href={option.url} target="_blank" rel="noreferrer">Ver en Google Maps →</a>
+                </article>
+              ))}</div>
+            ) : <div className="chips"><span>Próximamente</span></div>}
           </section>
 
           <section className="content-section"><p className="eyebrow">Fotografiar</p><h2>Lugares especiales</h2>

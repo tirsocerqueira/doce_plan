@@ -98,7 +98,8 @@ export default function Memories({ memories }: { memories: Record<string, TripMe
         {orderedDestinations.map(d => {
         const memory=memories[d.id]
         const isCompleted = memory?.status === 'completada'
-        return <article className={`memory-timeline-item${isCompleted ? ' completed' : ''}`} key={d.id}>
+        const isPlanned = memory?.status === 'planificada'
+        return <article className={`memory-timeline-item${isCompleted ? ' completed' : ''}${isPlanned ? ' planned' : ''}`} key={d.id}>
           <div className="memory-timeline-marker"><span>{String(d.month).padStart(2, '0')}</span></div>
           {isCompleted ? <Link className="memory-card" to={`/destination/${d.id}#recuerdo`}>
             <span className="memory-trip-stamp" aria-label={`Escapada completada: ${d.name}`}>
@@ -112,7 +113,7 @@ export default function Memories({ memories }: { memories: Record<string, TripMe
             <span className="memory-open">Ver recuerdo →</span></div>
           </Link> : <Link className="memory-placeholder" to={`/destination/${d.id}#recuerdo`}>
             <div className="memory-placeholder-image"><img src={d.image} alt="" loading="lazy"/><span>{monthNames[d.month - 1]}</span></div>
-            <span className="memory-placeholder-status">Recuerdo por completar</span>
+            <span className={`memory-placeholder-status${isPlanned ? ' planned' : ''}`}>{isPlanned ? 'Escapada planificada' : 'Recuerdo por completar'}</span>
             <div className="memory-placeholder-body"><p className="eyebrow">{monthNames[d.month - 1]}</p><h2>{d.name}</h2><MemoryDetails visitDate={memory?.visitDate}/><span className="memory-open">Ver recuerdo →</span></div>
           </Link>}
         </article>

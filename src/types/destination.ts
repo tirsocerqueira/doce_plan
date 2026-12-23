@@ -16,6 +16,13 @@ export interface HikingRoute {
   difficulty: string
   start: string
   verified: boolean
+  sourceUrl?: string
+  schematic?: string
+}
+
+export interface GastronomyOption {
+  name: string
+  url: string
 }
 
 export interface Destination {
@@ -35,6 +42,7 @@ export interface Destination {
   itinerary: PointOfInterest[]
   pointsOfInterest: string[]
   hikingRoutes: HikingRoute[]
+  gastronomyOptions?: GastronomyOption[]
 }
 
 export interface TripMemory {

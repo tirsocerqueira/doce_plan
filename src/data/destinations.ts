@@ -36,7 +36,16 @@ export const destinations: Destination[] = [
       { name: 'Puerto de A Guarda y comida', description: 'Paseamos por el puerto y hacemos una parada para comer.', location: 'A Guarda', time: '1 h 30 min' },
       { name: 'Desembocadura del Miño', description: 'Contemplamos el encuentro del río con el Atlántico.', location: 'A Guarda', time: '1 h' },
     ],
-    pointsOfInterest: ['Monte de Santa Trega', 'Puerto de A Guarda', 'Desembocadura del Miño'], hikingRoutes: [{ name: 'Ruta GPS', distance: 'Pendiente', duration: 'Pendiente', elevation: 'Pendiente', difficulty: 'Pendiente', start: 'Pendiente', verified: false }]
+    pointsOfInterest: ['Monte de Santa Trega', 'Puerto de A Guarda', 'Desembocadura del Miño'], hikingRoutes: [{
+      name: 'Subida al Monte de Santa Trega', distance: '6,8 km aprox.', duration: '2 h 14 min aprox.', elevation: '330 m aprox. de subida', difficulty: 'Moderada (estimada)', start: 'A Guarda', verified: true,
+      sourceUrl: 'https://www.wikiloc.com/hiking-trails/subida-monte-santa-tecla-19110408',
+      schematic: 'M 40.9 5 L 21.9 14.5 L 26.1 14.2 L 14.5 29.1 L 17.9 30.9 L 5.7 43.7 L 5 59 L 25.5 48.2 L 48.7 46.2 L 59 40.9 L 57.5 20.6 L 42.1 6.3',
+    }],
+    gastronomyOptions: [
+      { name: 'Marisquería Riveiriña', url: 'https://www.google.com/maps/place/Marisquer%C3%ADa+Riveiri%C3%B1a/@41.8985365,-8.9127511,5754m/data=!3m1!1e3!4m10!1m2!2m1!1srestaurantes+a+guarda+puerto!3m6!1s0xd25eb2b3e3eac01:0x18d5151de32557fc!8m2!3d41.8985365!4d-8.8746423!15sChxyZXN0YXVyYW50ZXMgYSBndWFyZGEgcHVlcnRvWh4iHHJlc3RhdXJhbnRlcyBhIGd1YXJkYSBwdWVydG-SARJzZWFmb29kX3Jlc3RhdXJhbnSaASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVUmFhSFJZUzBGM0VBReABAPoBBAgAED0!16s%2Fg%2F1v941bjb?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D' },
+      { name: 'Restaurante Alborada', url: 'https://www.google.com/maps/place/Restaurante+Alborada/@41.8994559,-8.9117398,5754m/data=!3m1!1e3!4m10!1m2!2m1!1srestaurantes+a+guarda+puerto!3m6!1s0xd25ea86a9ce27c7:0x822f681ab2c24200!8m2!3d41.8983414!4d-8.8748945!15sChxyZXN0YXVyYW50ZXMgYSBndWFyZGEgcHVlcnRvWh4iHHJlc3RhdXJhbnRlcyBhIGd1YXJkYSBwdWVydG-SAQpyZXN0YXVyYW50mgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDIwNWNrOVZiRUpsYW14eFpGVktSbUpFWnpCVGEzQnlWREJhUzFkR1JSQULgAQD6AQQIABBD!16s%2Fg%2F1tgf91st?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D' },
+      { name: 'Restaurante Area Grande', url: 'https://www.google.com/maps/place/Restaurante+Area+Grande/@41.8997281,-8.9118982,5754m/data=!3m1!1e3!4m10!1m2!2m1!1srestaurantes+a+guarda+puerto!3m6!1s0xd25ea8ba0b76ad3:0xc5f23b7c1f220462!8m2!3d41.9106133!4d-8.8763842!15sChxyZXN0YXVyYW50ZXMgYSBndWFyZGEgcHVlcnRvWh4iHHJlc3RhdXJhbnRlcyBhIGd1YXJkYSBwdWVydG-SARNnYWxpY2lhbl9yZXN0YXVyYW50mgEjQ2haRFNVaE5NRzluUzBWSlEwRm5TVU14YjFCcFltVjNFQUXgAQD6AQQIABA3!16s%2Fg%2F1tdljkyw?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D' },
+    ]
   },
   {
     id: 'combarro', month: 2, name: 'Combarro', country: 'Galicia', region: 'Pontevedra',
